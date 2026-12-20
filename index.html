@@ -394,6 +394,72 @@
     #lbi-credit { font-size: 13px; opacity: 0.75; display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
     #lbi-credit a { color: inherit; }
   }
+
+  #feed-btn {
+    pointer-events: auto; align-self: flex-start; margin-top: 10px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 13px/1 "Space Grotesk", Helvetica, sans-serif; letter-spacing: 0;
+    padding: 10px 15px; border-radius: 999px; cursor: pointer;
+    border: 1px solid #1f3b3a; background: #1f3b3a; color: #f6efe2;
+    box-shadow: 0 6px 18px rgba(31,59,58,.22); transition: background 180ms ease;
+  }
+  #feed-btn:hover { background: #2c5250; }
+  body.night #feed-btn { background: #f6efe2; color: #1f3b3a; border-color: #f6efe2; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  #feed-btn:focus-visible, #feed button:focus-visible { outline: 2px solid oklch(0.62 0.13 12); outline-offset: 2px; }
+
+  #feed { position: fixed; inset: 0; z-index: 7; overflow-y: auto; overscroll-behavior: contain; background: #f6efe2; color: #1f3b3a; opacity: 0; pointer-events: none; transition: opacity 260ms ease; }
+  #feed.open { opacity: 1; pointer-events: auto; }
+  body.night #feed { background: #1a2a3e; color: #e8eef5; }
+  #fd-top { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 24px; padding: 16px 32px; background: color-mix(in oklab, #f6efe2 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in oklab, currentColor 14%, transparent); }
+  body.night #fd-top { background: color-mix(in oklab, #1a2a3e 94%, transparent); }
+  #fd-top h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  #fd-top .mono { opacity: .75; }
+  #fd-jump { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding: 2px 0 4px; }
+  #fd-jump button, #fd-close, .fd-room, .fd-more {
+    flex: 0 0 auto; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 7px 11px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: .8;
+  }
+  #fd-jump button:hover, #fd-close:hover, .fd-room:hover { opacity: 1; }
+  #fd-jump button[aria-current="true"] { opacity: 1; background: #1f3b3a; color: #f6efe2; border-color: #1f3b3a; }
+  body.night #fd-jump button[aria-current="true"] { background: #f6efe2; color: #1f3b3a; border-color: #f6efe2; }
+  #fd-close { opacity: 1; padding: 8px 13px; }
+  #fd-list { max-width: 1320px; margin: 0 auto; padding: 0 32px 120px; }
+  .fd-cat { margin: 44px 0 0; padding-bottom: 8px; display: flex; justify-content: space-between; font-weight: 500; border-bottom: 1px solid color-mix(in oklab, currentColor 24%, transparent); }
+  .fd-proj { display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); gap: 24px 44px; padding: 34px 0 40px; border-bottom: 1px solid color-mix(in oklab, currentColor 12%, transparent); scroll-margin-top: 84px; }
+  .fd-text { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 10px; }
+  .fd-tag { color: oklch(0.5 0.13 12); }
+  body.night .fd-tag { color: oklch(0.8 0.09 12); }
+  .fd-text h4 { margin: 0; font-size: 26px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+  .fd-body p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; text-wrap: pretty; }
+  .fd-body p:last-child { margin-bottom: 0; }
+  .fd-credit { font-size: 12.5px; line-height: 1.5; opacity: .85; display: flex; flex-direction: column; gap: 2px; }
+  .fd-credit a { color: inherit; text-underline-offset: 2px; }
+  .fd-room { align-self: flex-start; margin-top: 4px; }
+  .fd-media { --h: clamp(200px, 40vh, 400px); display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .fd-chl { margin-bottom: 8px; opacity: .75; }
+  .fd-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .fd-row figure { margin: 0; flex: 0 0 auto; width: min-content; display: flex; flex-direction: column; gap: 7px; scroll-snap-align: start; }
+  .fd-row img { display: block; height: var(--h); width: auto; min-width: 140px; max-width: min(78vw, 900px); object-fit: contain; border-radius: 3px; background: color-mix(in oklab, currentColor 6%, transparent); }
+  .fd-row figcaption, .fd-chcap { font-size: 12.5px; line-height: 1.5; opacity: .85; white-space: pre-line; text-wrap: pretty; margin: 0; max-width: 76ch; }
+  .fd-cap.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .fd-more { display: block; margin-top: 6px; padding: 4px 9px; font-size: 9.5px; }
+  .fd-vbox { width: min(calc(var(--h) * 16 / 9), 86vw); aspect-ratio: 16 / 9; border-radius: 3px; overflow: hidden; background: #1f3b3a; }
+  .fd-vbox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .fd-play { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #1f3b3a; }
+  .fd-row .fd-play img { width: 100%; height: 100%; min-width: 0; max-width: none; object-fit: cover; border-radius: 0; }
+  .fd-play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 9px 14px; border-radius: 999px; background: #1f3b3a; color: #f6efe2; font-size: 11px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  .fd-play:hover span { background: #2c5250; }
+  @media (max-width: 760px) {
+    #feed-btn { font-size: 12px; padding: 9px 13px; margin-top: 8px; }
+    #fd-top { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; }
+    #fd-jump { grid-column: 1 / -1; grid-row: 2; }
+    #fd-list { padding: 0 16px 80px; }
+    .fd-proj { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 0 30px; scroll-margin-top: 118px; }
+    .fd-text { position: static; }
+    .fd-text h4 { font-size: 23px; }
+    .fd-media { --h: clamp(180px, 34vh, 300px); }
+  }
+  @media (prefers-reduced-motion: reduce) { #feed { transition: none; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -410,6 +476,7 @@
     <a href="https://www.linkedin.com/in/angelica-zhuang-7990911a8" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:angelnuz@alum.mit.edu">Email</a>
   </nav>
+  <button type="button" id="feed-btn" aria-expanded="false" aria-controls="feed">Scroll through all projects <span aria-hidden="true">↓</span></button>
   <div id="about" hidden>
     <p>I graduated from MIT in 2026 with a degree in architecture and minors in Entrepreneurship &amp; Innovation and Art, Culture, &amp; Technology.</p>
     <p>Most of my work starts with people: the neighbors who shared a hill with my family, the teammates I biked across the country with, the students in the fabrication workshops I teach. I’m drawn to memory and nostalgia, and to the way a room or an object can hold them.</p>
@@ -483,6 +550,18 @@
     <div id="ix-filters"></div>
     <div id="ix-list" style="display:flex;flex-direction:column;gap:48px"></div>
   </div>
+</div>
+
+<div id="feed" role="dialog" aria-modal="true" aria-labelledby="fd-title" aria-hidden="true">
+  <div id="fd-top">
+    <div>
+      <h2 id="fd-title">All projects</h2>
+      <div class="mono" id="fd-count"></div>
+    </div>
+    <nav id="fd-jump" aria-label="Jump to a project"></nav>
+    <button type="button" id="fd-close">Back to the room</button>
+  </div>
+  <div id="fd-list"></div>
 </div>
 
 <div id="label" class="mono"></div>
@@ -668,6 +747,18 @@ const PROJECTS = {
       { label: 'Day 70', shot: 'video log', video: '7Wud14ELlAg', caption: 'Day 70.' }
     ],
     zoom: 2.0
+  },
+  voz: {
+    tag: 'Assistive design · 2025', title: 'Wizard of Voz',
+    body: 'A low-cost button interface for students with limited motor control at CAM 6, a special education school in Calkin\u00ed, Mexico. Commercial switch devices cost around $120 and break easily, so many students there cannot use communication apps at all.\n\nOur device lets them navigate those apps on an Android phone with arrow buttons and a large enter button. The mounts move around a drilled board to fit each student, and it is built from cheap hardware-store parts so teachers can repair it and make more. I drew the design sketches, the final design representation and the technical drawings.',
+    credit: ['EC.701 D-Lab: Development', 'Fall 2025', 'In collaboration with Nupur Ballal, Ben Lanava, Deeksha Kumaresh, Ryan Espinoza, Macy Lehrer, Nurilly Rania and Amadeos Oyagata', 'Partners: Perkins School for the Blind, CAM 6'],
+    meta: ['Assistive tech', 'Arduino', 'Co-design'], shot: 'design drawings',
+    chapters: [
+      { label: 'Sketches', img: 'img/voz-sketch.jpg', alt: 'Hand-drawn sketch page: an Android phone display, scroll and select buttons, a row of 3D-printed button mounts, a board with a grid of drilled holes, an enclosed back hiding the electronics, and an easel at different angles', shot: 'early design sketches', caption: 'Early design sketches. Three moving parts: an Android phone display, buttons to scroll, and a button to select. Each one sits on its own 3D-printed mount that attaches anywhere on a board with a grid of drilled holes, the back can be enclosed so the wires and electronics are safely hidden, and an easel behind it lets the device be used at different angles.' },
+      { label: 'Final Design', img: 'img/voz-final.jpg', alt: 'Diagram of the final design. Front: a phone mount, a red enter button and four directional arrows on a pegboard. Back: an Arduino Uno and breadboard behind a hinged door', shot: 'final design', caption: 'Abstract representation of the final design. On the front, the phone, the enter button and the directional scroll arrows. Behind the hinged back, the Arduino microcontroller and the breadboard.' },
+      { label: 'Technical Drawing', img: 'img/voz-drawing.png', alt: 'Line drawing of the five-button box in plan and side elevation, with left, right, down, up and enter buttons, above a breadboard layout', shot: 'technical drawing', caption: 'Plan and elevations of the five-button box (left, right, down, up and enter) and the breadboard layout.' }
+    ],
+    zoom: 3.2
   },
   posterA: {
     tag: 'Drawing · 2024', title: 'The Dust Bunnies of my Triple',
@@ -1539,6 +1630,48 @@ function hook(x) {
 }
 hook(2.555); hook(0.865);
 
+/* cardboard box tucked in the corner under the bike, the Wizard of Voz device inside */
+const kraft = flat(0xc99c64), kraftDk = flat(0xb3854f), tapeMat = flat(0xe9d6ab);
+const crate = new THREE.Group();
+crate.position.set(1.80, 0, -1.45);
+crate.rotation.y = -0.10;
+room.add(crate);
+{
+  const W = 0.36, D = 0.30, H = 0.18, T = 0.012;
+  const part = (w, h, d, mat, x, y, z, parent = crate) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+    parent.add(m); return m;
+  };
+  part(W, T, D, kraftDk, 0, T / 2, 0);
+  const front = part(W, H, T, kraft, 0, H / 2, D / 2 - T / 2);
+  part(W, H, T, kraft, 0, H / 2, -D / 2 + T / 2);
+  part(T, H, D - 2 * T, kraftDk, -W / 2 + T / 2, H / 2, 0);
+  part(T, H, D - 2 * T, kraftDk, W / 2 - T / 2, H / 2, 0);
+  part(0.06, H * 0.7, 0.003, tapeMat, 0, H * 0.65, D / 2 + 0.0015);
+  /* flaps folded open */
+  for (const [z, a] of [[D / 2, 1.05], [-D / 2, -1.05]]) {
+    const h = new THREE.Group(); h.position.set(0, H, z); h.rotation.x = a; crate.add(h);
+    part(W, D / 2, T, kraft, 0, D / 4, 0, h);
+  }
+  for (const [x, a] of [[W / 2, -1.2], [-W / 2, 1.2]]) {
+    const h = new THREE.Group(); h.position.set(x, H, 0); h.rotation.z = a; crate.add(h);
+    part(T, 0.12, D - 0.03, kraftDk, 0, 0.06, 0, h);
+  }
+  /* the switch interface leaning inside: pegboard face, phone window, enter button, arrows */
+  const dev = new THREE.Group(); dev.position.set(0, T + 0.10, -0.03); dev.rotation.x = -0.32; crate.add(dev);
+  const DT = 0.05;
+  part(0.24, 0.20, DT, flat(0xe9dcc2), 0, 0, 0, dev);
+  part(0.13, 0.062, 0.006, flat(0xf2eee6), 0, 0.05, DT / 2 + 0.003, dev);
+  part(0.104, 0.040, 0.004, M.dark, 0, 0.05, DT / 2 + 0.007, dev);
+  part(0.094, 0.032, 0.002, flat(0xf7f7f4), 0, 0.05, DT / 2 + 0.0095, dev);
+  const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.014, 20), flat(0xf06060));
+  btn.rotation.x = Math.PI / 2; btn.position.set(-0.06, -0.035, DT / 2 + 0.007); btn.castShadow = true; dev.add(btn);
+  for (const [ax, ay] of [[0.055, -0.012], [0.055, -0.068], [0.027, -0.040], [0.083, -0.040]]) part(0.022, 0.022, 0.010, flat(0x5d5a56), ax, ay, DT / 2 + 0.005, dev);
+  mark(front, 'voz').userData.noScale = true;
+}
+hoverSet('voz', [crate], new THREE.Vector3(1.80, 0.12, -1.45));
+
 /* ---- posters above the desk run (z = -1.70 wall) ---- */
 function poster(w, h, color, x, y, name) {
   const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flat(color));
@@ -1664,6 +1797,7 @@ pickProxy('sketchbook', 0.32, 0.14, 0.25, -1.20, 0.80, -1.12);
 pickProxy('mouse', 0.18, 0.16, 0.20, -0.94, 0.81, -1.13);
 pickProxy('helix', 0.28, 0.52, 0.28, 1.00, 2.19, -1.40);
 pickProxy('zen', 0.66, 0.64, 0.66, -1.42, 0.32, -0.62);
+pickProxy('voz', 0.46, 0.34, 0.40, 1.80, 0.16, -1.45);
 
 /* sheer curtains — canopy divider hanging into the room along the open side of the bed.
    Added after the mirror clone so the stacked translucent panels don't blot the reflection. */
@@ -2248,7 +2382,7 @@ flyTo(home.pos.clone(), home.target.clone(), home.zoom, 1700);
 {
   const CATS = [
     ['Architecture', ['monitor', 'towers', 'house', 'posterB', 'posterC', 'posterA', 'plan', 'mouse']],
-    ['Design', ['zen', 'closet', 'helix', 'laptop', 'sketchbook']],
+    ['Design', ['voz', 'zen', 'closet', 'helix', 'laptop', 'sketchbook']],
     ['Photography', (PROJECTS.camera?.chapters || []).map((_, i) => 'camera:' + i)],
     ['Videography', [...(PROJECTS.film?.chapters || []).map((_, i) => 'film:' + i), 'bike']]
   ].map(([n, ks]) => [n, ks.filter(k => PROJECTS[k.split(':')[0]])]);
@@ -2262,7 +2396,7 @@ flyTo(home.pos.clone(), home.target.clone(), home.zoom, 1700);
     for (const c of p.chapters || []) { const v = c.video || (c.imgs || []).map(i => i.video).find(Boolean); if (v) return `https://img.youtube.com/vi/${v}/hqdefault.jpg`; }
     return p.img || (p.layers && (p.layers[1] || p.layers[0])) || '';
   };
-  const COVERS = { monitor: 'img/grid-model-angle.jpg', house: 'img/sbs-model-aerial.jpg', posterC: 'img/simmons-print.jpg', plan: 'img/nya-model-aerial.jpg' };
+  const COVERS = { voz: 'img/voz-sketch.jpg', monitor: 'img/grid-model-angle.jpg', house: 'img/sbs-model-aerial.jpg', posterC: 'img/simmons-print.jpg', plan: 'img/nya-model-aerial.jpg' };
   const card = id => { const [k, ci] = id.split(':'), p = PROJECTS[k], ch = ci != null && p.chapters[+ci];
     const s = ch ? thumb({ chapters: [ch] }) : (COVERS[k] || thumb(p)), title = ch ? ch.label : p.title, tag = ch ? (ch.shot || p.tag) : p.tag;
     return `<button class="ix-card" type="button" data-k="${id}"><div class="ix-thumb">${s ? `<img src="${s}" alt="" loading="lazy">` : ''}</div><strong>${esc(title)}</strong><span class="mono">${esc(tag)}</span></button>`; };
@@ -2280,14 +2414,112 @@ flyTo(home.pos.clone(), home.target.clone(), home.zoom, 1700);
   btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!ix.classList.contains('open')); });
   document.getElementById('ix-close').addEventListener('click', () => setOpen(false));
   window.__openIndex = () => { const s = ix.scrollTop; setOpen(true); ix.scrollTop = s; };
-  const SLUGS = { 'sketches':'sketchbook','zen-cube':'zen','living-knitwork':'helix','ny-apartment':'plan','jerseys':'closet','grid':'monitor','east-boston':'towers','mit-spokes':'bike','dust-bunnies':'posterA','spring-roll':'posterB','simmons':'posterC','film':'film','photography':'camera','side-by-side':'house','this-website':'laptop','sf-kitchen':'mouse' };
-  const openFromHash = () => { const k = SLUGS[decodeURIComponent(location.hash.slice(1)).toLowerCase()]; if (!k) return; setOpen(false); open(k, true); window.__fromIndex = true; openLightbox(); history.replaceState(null, '', location.pathname + location.search); };
+  const SLUGS = { 'sketches':'sketchbook','zen-cube':'zen','living-knitwork':'helix','ny-apartment':'plan','jerseys':'closet','grid':'monitor','east-boston':'towers','mit-spokes':'bike','dust-bunnies':'posterA','spring-roll':'posterB','simmons':'posterC','film':'film','photography':'camera','side-by-side':'house','this-website':'laptop','sf-kitchen':'mouse','wizard-of-voz':'voz' };
+  const openFromHash = () => { if (decodeURIComponent(location.hash.slice(1)).toLowerCase() === 'all-projects') { setFeed(true); history.replaceState(null, '', location.pathname + location.search); return; } const k = SLUGS[decodeURIComponent(location.hash.slice(1)).toLowerCase()]; if (!k) return; setOpen(false); open(k, true); window.__fromIndex = true; openLightbox(); history.replaceState(null, '', location.pathname + location.search); };
   if (location.hash) setTimeout(openFromHash, 700);
   window.addEventListener('hashchange', openFromHash);
   filters.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; render(); } });
   list.addEventListener('click', e => { const b = e.target.closest('.ix-card'); if (b) { const [k, ci] = b.dataset.k.split(':'); setOpen(false); open(k, true); if (ci != null) setChapter(+ci); window.__fromIndex = true; openLightbox(); } });
   ['pointerdown', 'wheel', 'touchstart'].forEach(ev => ix.addEventListener(ev, e => e.stopPropagation()));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && ix.classList.contains('open')) setOpen(false); });
+
+  /* scroll view: every project in one long page, images in sideways rows */
+  const feed = document.getElementById('feed'), feedBtn = document.getElementById('feed-btn');
+  const fdList = document.getElementById('fd-list'), fdJump = document.getElementById('fd-jump');
+  const FEED = CATS.map(([n, ks]) => [n, [...new Set(ks.map(k => k.split(':')[0]))]]);
+  const FEED_KEYS = FEED.flatMap(([, ks]) => ks);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const attr = s => esc(s).replace(/"/g, '&quot;');
+  const paras = t => String(t).split(/\n{2,}/).map(x => `<p>${esc(x.trim()).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</p>`).join('');
+  const cap = t => {
+    if (!t) return '';
+    const long = t.length > 240;
+    return `<figcaption><span class="fd-cap${long ? ' clamp' : ''}">${esc(t)}</span>${long ? '<button type="button" class="fd-more" aria-expanded="false">More</button>' : ''}</figcaption>`;
+  };
+  const fig = (src, alt, c) => `<figure><img src="${attr(src)}" alt="${attr(alt || '')}" loading="lazy" decoding="async">${cap(c)}</figure>`;
+  const vid = (v, label, c) => `<figure class="fd-vid"><div class="fd-vbox"><button type="button" class="fd-play" data-v="${attr(v)}" data-t="${attr(label)}" aria-label="Play video: ${attr(label)}"><img src="https://img.youtube.com/vi/${attr(v)}/hqdefault.jpg" alt="" loading="lazy"><span class="mono">▶ Play</span></button></div>${cap(c)}</figure>`;
+  function chapterHTML(ch, i, n) {
+    let last = '', tail = '';
+    const once = t => { if (!t || t === last) return ''; last = t; return t; };
+    let items = '';
+    if (ch.imgs && ch.imgs.length) {
+      items = ch.imgs.map(s => s.video ? vid(s.video, s.alt || ch.label, once(s.caption)) : fig(s.src, s.alt || ch.alt, once(s.caption))).join('');
+      if (!ch.imgs.some(s => s.caption) && ch.caption) tail = `<p class="fd-chcap">${esc(ch.caption)}</p>`;
+    } else if (ch.video) items = vid(ch.video, ch.label, ch.caption);
+    else if (ch.img) items = fig(ch.img, ch.alt, ch.caption);
+    const head = n > 1 ? `<div class="mono fd-chl">${String(i + 1).padStart(2, '0')} ${esc(ch.label)}</div>` : '';
+    return `<div class="fd-ch">${head}<div class="fd-row">${items}</div>${tail}</div>`;
+  }
+  function projHTML(k) {
+    const p = PROJECTS[k], chs = p.chapters || [];
+    const media = chs.length ? chs.map((c, i) => chapterHTML(c, i, chs.length)).join('')
+      : p.layers ? `<div class="fd-ch"><div class="fd-row">${p.layers.map((s, i) => fig(s, p.layerAlt && p.layerAlt[i], '')).join('')}</div></div>` : '';
+    return `<section class="fd-proj" id="fd-${k}" aria-labelledby="fdh-${k}"><div class="fd-text"><div class="mono fd-tag">${esc(p.tag)}</div><h4 id="fdh-${k}">${esc(p.title)}</h4><div class="fd-body">${paras(p.body)}</div>${p.credit ? `<div class="fd-credit">${p.credit.map(l => `<div>${l}</div>`).join('')}</div>` : ''}<button type="button" class="fd-room" data-k="${k}">Find it in the room →</button></div><div class="fd-media">${media}</div></section>`;
+  }
+  let fdBuilt = false, fdObs = null;
+  function buildFeed() {
+    if (fdBuilt) return;
+    fdBuilt = true;
+    fdList.innerHTML = FEED.map(([n, ks]) => `<h3 class="mono fd-cat"><span>${n}</span><span>${ks.length}</span></h3>${ks.map(projHTML).join('')}`).join('');
+    fdJump.innerHTML = FEED_KEYS.map(k => `<button type="button" data-j="${k}">${esc(PROJECTS[k].title)}</button>`).join('');
+    document.getElementById('fd-count').textContent = `${FEED_KEYS.length} projects · scroll down`;
+    if (fdObs) fdObs.disconnect();
+    fdObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const k = en.target.id.slice(3);
+        fdJump.querySelectorAll('button').forEach(b => {
+          const on = b.dataset.j === k;
+          b.setAttribute('aria-current', String(on));
+          if (on) fdJump.scrollTo({ left: b.offsetLeft - 24, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        });
+      });
+    }, { root: feed, rootMargin: '-30% 0px -60% 0px' });
+    fdList.querySelectorAll('.fd-proj').forEach(sec => fdObs.observe(sec));
+  }
+  function setFeed(o) {
+    if (o) {
+      buildFeed();
+      if (ix.classList.contains('open')) setOpen(false);
+      if (activeKey) close();
+      const a = document.getElementById('about');
+      if (a && !a.hidden) { a.hidden = true; document.getElementById('about-btn').setAttribute('aria-expanded', 'false'); }
+    }
+    feed.classList.toggle('open', o);
+    feed.setAttribute('aria-hidden', String(!o));
+    feedBtn.setAttribute('aria-expanded', String(o));
+    if (o) { feed.scrollTop = 0; document.getElementById('fd-close').focus({ preventScroll: true }); }
+    else {
+      /* stop any playing video by rebuilding next time */
+      if (feed.querySelector('iframe')) { fdBuilt = false; fdList.innerHTML = ''; }
+      feedBtn.focus({ preventScroll: true });
+    }
+  }
+  feedBtn.addEventListener('click', e => { e.stopPropagation(); setFeed(true); });
+  document.getElementById('fd-close').addEventListener('click', () => setFeed(false));
+  fdJump.addEventListener('click', e => {
+    const b = e.target.closest('button[data-j]');
+    if (!b) return;
+    document.getElementById('fd-' + b.dataset.j).scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  fdList.addEventListener('click', e => {
+    const play = e.target.closest('.fd-play');
+    if (play) {
+      play.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(play.dataset.v)}?rel=0&autoplay=1" title="${attr(play.dataset.t || 'Video')}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      return;
+    }
+    const more = e.target.closest('.fd-more');
+    if (more) {
+      const c = more.previousElementSibling, clamped = c.classList.toggle('clamp');
+      more.textContent = clamped ? 'More' : 'Less';
+      more.setAttribute('aria-expanded', String(!clamped));
+      return;
+    }
+    const room = e.target.closest('.fd-room');
+    if (room) { setFeed(false); open(room.dataset.k); }
+  });
+  ['pointerdown', 'wheel', 'touchstart'].forEach(ev => feed.addEventListener(ev, e => e.stopPropagation()));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && feed.classList.contains('open')) { e.stopImmediatePropagation(); setFeed(false); } }, true);
 }
 setTimeout(() => document.getElementById('loader').classList.add('gone'), 350);
 </script>
